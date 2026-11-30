@@ -85,7 +85,7 @@ const openTrack = (track_id: string) => {
         </div>
         <div class="card border border-2 rounded-4 overflow-hidden">
           <div class="card-header bg-primary">
-            <p class="m-0 text-dark fw-bold">Next in queue</p>
+            <p class="m-0 text-dark fw-bold">Songs</p>
           </div>
           <div class="card-body p-0">
             <table class="table table-striped table-hover mb-0">
