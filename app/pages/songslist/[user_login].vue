@@ -115,7 +115,7 @@ const openTrack = (track_id: string) => {
             <p v-if="status === 'error'" class="text-danger mb-2" role="alert">Could not load more songs.</p>
             <button
               type="button"
-              class="btn btn-outline-primary"
+              class="btn btn-sm btn-primary"
               :disabled="status === 'pending'"
               @click="loadMore"
             >
