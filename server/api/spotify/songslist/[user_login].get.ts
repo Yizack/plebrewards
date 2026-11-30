@@ -1,7 +1,10 @@
-import { eq, and, desc } from "drizzle-orm";
+import { and, desc, eq, lt } from "drizzle-orm";
+
+const batchSize = 10;
 
 export default defineEventHandler(async (event) => {
   const { user_login } = getRouterParams(event);
+  const { cursor } = getQuery(event);
 
   const connection = await db.select({
     id_user: tables.connections.id_user,
@@ -16,6 +19,17 @@ export default defineEventHandler(async (event) => {
   )).get();
 
   if (!connection) throw createError({ status: ErrorCode.NOT_FOUND, message: "Spotify connection not found" });
+
+  const songs = tables.songlists;
+  const list = await db.select().from(songs).where(and(
+    eq(songs.user_login, user_login!),
+    cursor !== undefined ? lt(songs.id, Number(cursor)) : undefined
+  )).orderBy(desc(songs.id)).limit(batchSize).all();
+
+  const lastSong = list.at(-1);
+  const next_cursor = lastSong && list.length === batchSize ? String(lastSong.id) : null;
+
+  if (cursor !== undefined) return { list, next_cursor, currently_playing: null, next_in_queue: null };
 
   const spotifyAPI = new Spotify({
     client: connection.client_id,
@@ -49,28 +63,7 @@ export default defineEventHandler(async (event) => {
     }
   };
 
-  const next_in_queue = (!queue || !queue.currently_playing) ? null : queue.queue[0]!.id;
+  const next_in_queue = queue?.queue[0]?.id ?? null;
 
-  const songslist = await db.select({
-    user_login: tables.songlists.user_login,
-    track_id: tables.songlists.track_id,
-    track_name: tables.songlists.track_name,
-    track_artists: tables.songlists.track_artists,
-    user_requested: tables.songlists.user_requested,
-    date_added: tables.songlists.date_added
-  }).from(tables.songlists).where(
-    eq(tables.songlists.user_login, user_login!)
-  ).orderBy(desc(tables.songlists.date_added)).all();
-
-  let playing = false;
-
-  const list = songslist.map((song, i) => {
-    if (currently_playing && (song.track_id === currently_playing.track_id) && !playing && (i === 0 || (i > 0 && songslist[i - 1]! && songslist[i - 1]?.track_id === next_in_queue))) {
-      playing = true;
-    }
-    else playing = false;
-    return { ...song, playing };
-  });
-
-  return { list, currently_playing };
+  return { list, next_cursor, currently_playing, next_in_queue };
 });

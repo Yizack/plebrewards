@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, primaryKey } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, primaryKey, index } from "drizzle-orm/sqlite-core";
 
 export const users = sqliteTable("users", {
   id_user: integer("id_user").primaryKey(),
@@ -30,4 +30,6 @@ export const songlists = sqliteTable("songlists", {
   track_artists: text("track_artists").notNull(),
   user_requested: text("user_requested").notNull(),
   date_added: integer("date_added").notNull()
-});
+}, table => [
+  index("songlists_user_login_id_idx").on(table.user_login, table.id)
+]);

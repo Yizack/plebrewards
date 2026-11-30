@@ -1,8 +1,6 @@
 {
-  "version": "5",
+  "version": "6",
   "dialect": "sqlite",
-  "id": "d208366b-1816-4ab8-8c5e-b220693dabe3",
-  "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "connections": {
       "name": "connections",
@@ -62,15 +60,15 @@
         "connections_id_user_users_id_user_fk": {
           "name": "connections_id_user_users_id_user_fk",
           "tableFrom": "connections",
-          "tableTo": "users",
           "columnsFrom": [
             "id_user"
           ],
+          "tableTo": "users",
           "columnsTo": [
             "id_user"
           ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -82,7 +80,8 @@
           "name": "connections_id_user_type_pk"
         }
       },
-      "uniqueConstraints": {}
+      "uniqueConstraints": {},
+      "checkConstraints": {}
     },
     "songlists": {
       "name": "songlists",
@@ -142,19 +141,20 @@
         "songlists_user_login_users_user_login_fk": {
           "name": "songlists_user_login_users_user_login_fk",
           "tableFrom": "songlists",
-          "tableTo": "users",
           "columnsFrom": [
             "user_login"
           ],
+          "tableTo": "users",
           "columnsTo": [
             "user_login"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "cascade"
+          "onUpdate": "cascade",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {}
+      "uniqueConstraints": {},
+      "checkConstraints": {}
     },
     "users": {
       "name": "users",
@@ -221,13 +221,16 @@
       },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {}
+      "uniqueConstraints": {},
+      "checkConstraints": {}
     }
   },
   "enums": {},
   "_meta": {
-    "schemas": {},
     "tables": {},
     "columns": {}
-  }
+  },
+  "id": "d208366b-1816-4ab8-8c5e-b220693dabe3",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "views": {}
 }
