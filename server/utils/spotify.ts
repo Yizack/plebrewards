@@ -104,6 +104,16 @@ class Spotify {
     return response;
   }
 
+  async getCurrentlyPlaying () {
+    const response = await $fetch<SpotifyCurrentlyPlayingResponse | undefined>(`${baseURL}/me/player/currently-playing`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${this.access_token}`
+      }
+    }).catch(() => null);
+    return response;
+  }
+
   async skipToNext () {
     return await $fetch(`${baseURL}/me/player/next`, {
       method: "POST",

@@ -46,6 +46,9 @@ declare global {
     currently_playing: SpotifyTrackSearchResponse["tracks"]["items"][0];
     queue: SpotifyTrackSearchResponse["tracks"]["items"];
   }
+  interface SpotifyCurrentlyPlayingResponse {
+    item: (SpotifyTrackSearchResponse["tracks"]["items"][0] & { type: "track" }) | { type: "episode" | "ad" | "unknown" } | null;
+  }
 }
 
 export {};

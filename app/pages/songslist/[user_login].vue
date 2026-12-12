@@ -2,7 +2,7 @@
 const { user_login } = useRoute().params;
 // Replacing the cursor object lets the watcher retry the same ID.
 const cursor = shallowRef<{ id: string }>();
-const { data: songslist, error, status } = await useFetch(`/api/spotify/songslist/${user_login}`, {
+const { data: songslist, error, status } = await useFetch(`/api/spotify/${user_login}/songlist`, {
   query: { cursor: computed(() => cursor.value?.id) },
   watch: [cursor]
 });
