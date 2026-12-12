@@ -48,7 +48,7 @@ export default defineEventHandler(async (event) => {
     eq(tables.songlists.track_id, track.id)
   )).orderBy(desc(tables.songlists.id)).get();
 
-  const requester = request ? ` (requested by @${request.user_requested})` : "";
+  const requester = request ? ` | requested by @${request.user_requested}` : "";
   const currentlyPlayingText = `${track.artists.map(artist => artist.name).join(", ")} - ${track.name}${requester}`;
   return currentlyPlayingText;
 });
