@@ -39,7 +39,7 @@ export default defineEventHandler(async (event) => {
   const playback = await spotifyAPI.getCurrentlyPlaying();
   const track = playback?.item;
 
-  if (!track || track.type !== "track") return null;
+  if (!track || track.type !== "track") return "There is currently no song playing.";
 
   const request = await db.select({
     user_requested: tables.songlists.user_requested
